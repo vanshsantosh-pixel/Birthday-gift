@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+height:100vh;
+
+background:linear-gradient(-45deg,#ff6ec4,#7873f5,#6dd5ed,#ff9a9e);
+background-size:400% 400%;
+animation:bgMove 12s infinite alternate;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+color:white;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+
+}
+
+.container{
+
+text-align:center;
+padding:20px;
+width:95%;
+max-width:500px;
+z-index:2;
+
+}
+
+h1{
+
+font-size:48px;
+font-family:'Pacifico',cursive;
+animation:pop 1s ease;
+
+}
+
+@keyframes pop{
+
+0%{transform:scale(.5);}
+100%{transform:scale(1);}
+
+}
+
+.subtitle{
+
+margin-top:15px;
+font-size:20px;
+line-height:1.7;
+
+}
+
+button{
+
+margin-top:35px;
+
+padding:15px 35px;
+
+border:none;
+border-radius:50px;
+
+font-size:18px;
+font-weight:bold;
+
+background:white;
+color:#ff4081;
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.message{
+
+margin-top:30px;
+font-size:22px;
+line-height:1.8;
+animation:fade 1s;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+position:absolute;
+
+bottom:-40px;
+
+font-size:25px;
+
+animation:float 8s linear infinite;
+
+opacity:.8;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0) rotate(0deg);
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+
+}
+
+}
+
+/* Balloons */
+
+.balloon{
+
+position:absolute;
+bottom:-150px;
+font-size:50px;
+animation:balloon 12s linear infinite;
+
+}
+
+@keyframes balloon{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-130vh);
+
+}
+
+}
+
+@media(max-width:500px){
+
+h1{
+
+font-size:36px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+}
+
+.message{
+
+font-size:18px;
+
+}
+
+button{
+
+font-size:16px;
+
+padding:13px 25px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday! 🎉</h1>
+
+<p class="subtitle">
+
+Today is all about YOU ❤️<br>
+May your life be filled with endless happiness, success, laughter, and unforgettable memories.
+
+</p>
+
+<button onclick="surprise()">
+Click for Surprise 🎁
+</button>
+
+<div id="wish" class="hidden">
+
+<p class="message">
+
+💖 You deserve every happiness this world has to offer.<br><br>
+
+May every dream you chase become reality 🌈<br>
+
+May your smile always shine brighter than the stars ✨<br>
+
+Keep being amazing because the world is lucky to have someone like you. ❤️<br><br>
+
+🎂 Happy Birthday Once Again! 🎉
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function surprise(){
+
+document.getElementById("wish").classList.remove("hidden");
+
+launchConfetti();
+
+setInterval(launchConfetti,2500);
+
+}
+
+function launchConfetti(){
+
+confetti({
+
+particleCount:200,
+
+spread:120,
+
+origin:{y:0.6}
+
+});
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,400);
+
+function createBalloon(){
+
+let balloon=document.createElement("div");
+
+balloon.classList.add("balloon");
+
+let arr=["🎈","🎈","🎈","🎈","🎈"];
+
+balloon.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+
+balloon.style.left=Math.random()*100+"vw";
+
+balloon.style.animationDuration=(8+Math.random()*6)+"s";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>{
+
+balloon.remove();
+
+},14000);
+
+}
+
+setInterval(createBalloon,900);
+
+</script>
+
+</body>
+</html>
